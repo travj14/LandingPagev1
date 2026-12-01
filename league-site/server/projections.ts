@@ -322,7 +322,8 @@ async function buildLeague(def: (typeof PROJECTION_LEAGUES)[number]): Promise<Le
   const { name: snapName, snap } = await snapshotFor(season, week);
   const current = byWeek[week - 1] ?? [];
   let snapChanged = false;
-  for (const m of current) {
+  // With no schedule at all (ESPN and Sleeper both unreachable) we can't tell who has kicked off, so freeze nothing.
+  for (const m of games.size ? current : []) {
     for (const pid of new Set([...(m.starters ?? []), ...(m.players ?? [])])) {
       const p = proj[pid];
       const g = games.get(p?.team ?? players[pid]?.team ?? '');
